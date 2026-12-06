@@ -45,7 +45,9 @@ app.get("/users", async (req, res) => {
   }
 });
 
-
+app.get("/health",(req,res)=>{
+  res.status(200).json({status:"ok",message:"Server is running"})
+})
 
 app.get("/tasks", auth, async (req, res) => {
   try {
