@@ -151,7 +151,7 @@ app.post("/signup", async (req, res) => {
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
-      return res.status(400).json({ error: "User already exists" });
+      return res.json({message:"User already exists"});
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -165,10 +165,10 @@ app.post("/signup", async (req, res) => {
     });
 
     await newUser.save();
-    res.send("User registered successfully");
+    res.json({message:"User registered successfully"});
   } catch (err) {
     console.error(err);
-    res.status(500).send("Signup failed");
+    res.status(500).json({message:err.message});
   }
 });
 
